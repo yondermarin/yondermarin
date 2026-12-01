@@ -25,7 +25,21 @@ Origen: reel de Instagram (DgaIOxxsaur, en portugués) donde un tatuador usa **P
 
 Las diluciones de cada batoque las decide Yon con su tinta; esto marca **dónde** va cada una, no la receta.
 
-## Pasos
+## Modo SÓLIDO (por defecto cuando Yon pide "sólidos") — `zonas_solidas.py`
+
+Yon pidió (01-dic-2026): **negro, 3 grises de oscuro a claro y blanco, cada zona un solo tono sólido, sin manchas**. El corte píxel por píxel (`mapa_degradado.py`) deja manchas cuando el original tiene textura; para sólidos se usa `zonas_solidas.py` (necesita `scipy`: `pip install --break-system-packages scipy`).
+
+1. `python3 zonas_solidas.py diseno.png diseno --colores 10`
+   Separa el diseño en zonas de color (k-means), absorbe las manchitas en la zona vecina y rellena cada zona con un único tono de la paleta llamas (0, 46, 97, 142, 255). Salidas: `diseno_solido.png` (3000 px, 300 DPI) y `diseno_hoja.png` (con los círculos de batoque).
+2. El script imprime cada color detectado con el tono asignado. **Revisa con Read** y reasigna con `--forzar color:tono` (0 negro, 1 gris oscuro, 2 gris medio, 3 gris claro, 4 blanco) siguiendo las reglas del estilo:
+   - Ropa/capucha principal → gris oscuro; contornos y huecos → negro.
+   - Cara/piel del personaje → gris medio o claro.
+   - Luces y puntos de foco (ojos, dientes, brillos) → blanco.
+   - Fondo/humo → gris medio con luces en gris claro o blanco; nunca un fondo grande en gris claro.
+3. Si se pierden detalles pequeños (dientes, brillos de ojos) → `--min-zona 0.00012`. Si quedan islitas → `--min-zona 0.0008`. Más o menos zonas → `--colores 8` / `--colores 14`.
+4. Ejemplo aprobado de referencia (calavera con astas, color plano): `--colores 10 --min-zona 0.00012 --forzar 9:1,2:1,4:1,8:3,0:2,7:2,3:3,6:4` → negro 22 %, gris oscuro 9 %, gris medio 18 %, gris claro 6 %, blanco 46 %.
+
+## Pasos (modo mapa de valores, para fotos o diseños con degradado)
 
 1. Copia la imagen de Yon a la carpeta de trabajo (nunca edites el original).
 2. Ejecuta el script de esta carpeta (necesita solo `numpy` y `pillow`):
