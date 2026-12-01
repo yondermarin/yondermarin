@@ -42,6 +42,7 @@ Las diluciones de cada batoque las decide Yon con su tinta; esto marca **dónde*
    - Otros grises de salida → `--grises 0,70,160,255`
    - 3 batoques → `--tonos 3`; 5 → `--tonos 5`
    - Imprimir grande → `--lado 4000`
+   - Paleta de Yon (4 tintas + piel, ver abajo) → `--paleta llamas`
 5. Envía con SendUserFile la comparación y el archivo `_tonos.png`. Ofrece el `_color.png` si quiere ver zonas al tatuar.
 
 ## Hacerlo a mano en Procreate (para explicarle a Yon)
@@ -63,4 +64,27 @@ Se combina con `stencil-solo-lineas-yonderink` (las líneas) y `tecnica-lineas-s
 Cuando Yon apruebe un ajuste distinto al de fábrica (cortes, grises, limpieza), cambia los valores por defecto del script y añade aquí una línea con el diseño, la fecha y el ajuste.
 
 ### Lo que Yon ya aprobó
-- (vacío todavía)
+- 01-dic-2026: Yon mandó referencias en grises sólidos (anime, caricatura, personaje con 4 llamas de muestra) y pidió tomar en cuenta solo las de tonos grises. De ahí salen la paleta `llamas` y las reglas de abajo.
+
+## Paleta de referencia de Yon (`--paleta llamas`)
+
+Medida de sus 4 llamas de muestra: **4 tintas + piel**.
+
+| Batoque | Tono | Gris |
+|---|---|---|
+| 1 | Negro sólido | 0 |
+| 2 | Gris oscuro | 46 |
+| 3 | Gris medio | 97 |
+| 4 | Gris claro | 142 |
+| — | Blanco / piel (sin tinta) | 255 |
+
+Los grises de Yon son más oscuros que la escala pareja: su gris más claro (142) está a media escala; lo claro de verdad es la piel.
+
+## Reglas del estilo (de sus referencias en gris)
+
+1. **Sombreado plano tipo cel**: zonas de gris sólido con borde duro; nada de degradado suave dentro de una forma.
+2. **Cuerpo en gris medio/oscuro, luces en gris claro con forma recortada** (manchas con puntas, no óvalos difusos), sombra del lado contrario en gris oscuro o negro.
+3. **Blanco puro solo para el foco**: dientes, ojos, vientre o pecho, brillos; siempre pegado a negro o gris oscuro.
+4. **Contorno negro grueso** alrededor de la silueta; en estilo sticker, un segundo borde de gris oscuro por fuera.
+5. **Ropa/masas oscuras en negro** con pliegues en gris oscuro, marco o fondo negro que enmarca la figura cuando se quiere más impacto.
+6. Con `--paleta llamas`, revisar que el gris claro (142) no quede como fondo grande: si el diseño necesita fondo, mejor piel o negro.

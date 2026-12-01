@@ -7,7 +7,7 @@ luz del diseño cae en uno de los 4 batoques (tapas de tinta).
 Uso:
   python3 mapa_degradado.py diseno.png salida_base [--tonos 4]
         [--cortes 25,50,75] [--auto] [--suavizado 2] [--limpieza 5]
-        [--grises 0,85,170,255] [--lado 0] [--sin-normalizar]
+        [--grises 0,85,170,255] [--lado 0] [--sin-normalizar] [--paleta pareja|llamas]
 
 Genera:
   salida_base_tonos.png      -> diseño en los 4 tonos (negro/gris/gris/blanco)
@@ -65,9 +65,15 @@ def main():
                    help="valores 0-255 de cada tono, ej 0,85,170,255")
     p.add_argument("--sin-normalizar", action="store_true",
                    help="no estirar el contraste antes de cortar")
+    p.add_argument("--paleta", choices=["pareja", "llamas"], default="pareja",
+                   help="llamas = paleta de referencia de Yon: 4 tintas "
+                        "(0,46,97,142) + blanco piel (fuerza 5 tonos)")
     p.add_argument("--lado", type=int, default=0,
                    help="redimensionar lado largo (0 = tamaño original)")
     a = p.parse_args()
+    if a.paleta == "llamas":
+        a.tonos = 5
+        a.grises = a.grises or "0,46,97,142,255"
     n = a.tonos
 
     img = cargar(a.entrada)
