@@ -1,0 +1,66 @@
+---
+name: degradado-4-tonos-yonderink
+description: "Úsala cuando Yon mande un diseño o foto y pida separarlo en tonos para tatuar (black and grey): mapa de degradado en 4 tonos (negro sólido, gris oscuro, gris claro, blanco), un tono por batoque/tapa de tinta, con vista en colores falsos y % de cada tono. También para preguntas sobre el Mapa de degradado de Procreate."
+---
+
+# Mapa de degradado en 4 tonos — Yonderink
+
+Origen: reel de Instagram (DgaIOxxsaur, en portugués) donde un tatuador usa **Procreate → Ajustes (varita) → Mapa de degradado** para dividir la luz del diseño en tantas zonas como **batoques** (tapas de tinta) va a usar en la sesión.
+
+## Lo que enseña el video
+
+- El Mapa de degradado reemplaza cada nivel de luz por un color de la barra: **izquierda = sombras/negros, centro = medios tonos, derecha = luces/blancos**.
+- Se pone **una parada (punto) por batoque**. Con 4 batoques, 4 paradas; con 3, se quita una y quedan 3.
+- Arrastrar cada parada hacia un lado o hacia el otro decide **cuánta superficie** se lleva cada tono.
+- Él usa colores llamativos (púrpura → magenta → naranja → verde) solo para **ver las zonas con claridad**; luego cada color se traduce a la tinta real. Se puede poner el color exacto de cada parada.
+
+## Versión Yonderink: 4 tonos black and grey
+
+| Batoque | Tono | Gris (0-255) | Color falso de control |
+|---|---|---|---|
+| 1 | Negro sólido | 0 | Púrpura oscuro |
+| 2 | Gris oscuro (wash fuerte) | 85 | Magenta |
+| 3 | Gris claro (wash suave) | 170 | Naranja |
+| 4 | Blanco / piel (sin tinta o tinta blanca en brillos) | 255 | Verde |
+
+Las diluciones de cada batoque las decide Yon con su tinta; esto marca **dónde** va cada una, no la receta.
+
+## Pasos
+
+1. Copia la imagen de Yon a la carpeta de trabajo (nunca edites el original).
+2. Ejecuta el script de esta carpeta (necesita solo `numpy` y `pillow`):
+   `python3 mapa_degradado.py diseno.png diseno`
+   Genera `diseno_tonos.png` (4 grises, 300 DPI), `diseno_color.png` (colores falsos) y `diseno_comparacion.png` (original | tonos | colores + leyenda con el % de cada batoque).
+3. **Revisa con Read** la comparación. Comprueba:
+   - ¿Algún tono pasa del 60 % o queda por debajo del 3 %? → la imagen es muy oscura/clara: repite con `--auto` (cada tono ocupa área parecida) o mueve los cortes a mano.
+   - ¿La cara/zona principal quedó con transiciones legibles (negro → gris oscuro → gris claro → blanco)?
+   - ¿Hay manchitas o ruido? → sube `--limpieza 7` o `--suavizado 3`.
+   - ¿Se perdieron detalles finos (ojos, letras)? → baja `--suavizado 1 --limpieza 3`.
+4. Ajustes (equivalen a mover las paradas en Procreate):
+   - Más negro sólido → sube el primer corte: `--cortes 35,55,80`
+   - Más blanco/brillos → baja el último: `--cortes 20,45,65`
+   - Otros grises de salida → `--grises 0,70,160,255`
+   - 3 batoques → `--tonos 3`; 5 → `--tonos 5`
+   - Imprimir grande → `--lado 4000`
+5. Envía con SendUserFile la comparación y el archivo `_tonos.png`. Ofrece el `_color.png` si quiere ver zonas al tatuar.
+
+## Hacerlo a mano en Procreate (para explicarle a Yon)
+
+1. Duplica la capa del diseño (deja el original de respaldo).
+2. Ajustes (varita) → **Mapa de degradado** → Capa.
+3. En la barra deja **4 paradas**: negro a la izquierda, gris oscuro, gris claro, blanco a la derecha. Toca cada punto para elegir el color exacto.
+4. Para bordes duros (zonas separadas, no difuminadas) pon dos paradas del mismo color muy juntas a cada lado del cambio.
+5. Mueve las paradas hasta que cada zona tenga el tamaño que quiere; para revisar, cambia temporalmente a colores falsos (púrpura, magenta, naranja, verde).
+
+## Cómo responder
+
+Español neutro, directo. Una línea con qué salió y el % de cada batoque, avisa la zona delicada (por ejemplo, cara con poco contraste) y ofrece el ajuste concreto. Recuérdale en una frase que es un mapa de valores de referencia: él decide las diluciones y la transición en piel.
+
+Se combina con `stencil-solo-lineas-yonderink` (las líneas) y `tecnica-lineas-sombras-yonderink` (cómo sombrear cada zona).
+
+## Mejora continua
+
+Cuando Yon apruebe un ajuste distinto al de fábrica (cortes, grises, limpieza), cambia los valores por defecto del script y añade aquí una línea con el diseño, la fecha y el ajuste.
+
+### Lo que Yon ya aprobó
+- (vacío todavía)
