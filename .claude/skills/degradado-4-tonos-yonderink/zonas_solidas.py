@@ -17,6 +17,7 @@ Uso:
 --forzar    cambia el tono de un color detectado: "color:tono" (tono 0=negro
             ... 4=blanco). Los colores detectados se imprimen al correr.
 Genera: salida_base_solido.png, salida_base_hoja.png (con círculos de batoque)
+        y salida_base_stencil.png (solo las líneas de separación de cada tono)
 """
 import argparse
 import numpy as np
@@ -101,6 +102,14 @@ def main():
                         "tonos distintos; 0 = sin línea")
     p.add_argument("--suave", type=float, default=1.2,
                    help="redondeo de las formas (más = formas más simples)")
+    p.add_argument("--tipo", choices=["auto", "color", "linea"], default="auto",
+                   help="linea = diseño de solo líneas negras; auto lo detecta")
+    p.add_argument("--asignar", choices=["auto", "luz", "rango"],
+                   default="auto",
+                   help="luz = por brillo; rango = reparte los colores en "
+                        "todos los grises; auto = luz y si sobra un gris, rango")
+    p.add_argument("--grosor-stencil", type=int, default=4,
+                   help="grosor de línea del stencil (px a tamaño final)")
     p.add_argument("--trabajo", type=int, default=1400,
                    help="lado largo para analizar (más = más detalle)")
     a = p.parse_args()
@@ -108,10 +117,23 @@ def main():
     nt = len(grises)
 
     img = cargar(a.entrada)
+    # ¿diseño de solo línea (negro sobre blanco, casi sin grises)?
+    g0 = np.asarray(img.convert("L"))
+    hsv = np.asarray(img.convert("HSV"))
+    medios = ((g0 > 50) & (g0 < 205)).mean()
+    linea = a.tipo == "linea" or (a.tipo == "auto" and medios < 0.06
+                                  and (hsv[..., 1] > 60).mean() < 0.03)
+    if linea:
+        a.colores = 2
+        a.trabajo = max(a.trabajo, 2400)
+        print("Tipo: diseño de línea (2 tonos: negro y blanco)")
     k = a.trabajo / max(img.size)
     w = img.resize((round(img.width * k), round(img.height * k)), Image.LANCZOS)
-    # quitar textura y grano sin perder bordes
-    w = w.filter(ImageFilter.MedianFilter(5)).filter(ImageFilter.MedianFilter(5))
+    # quitar textura y grano sin perder bordes (suave en diseños de línea)
+    if linea:
+        w = w.filter(ImageFilter.MedianFilter(3))
+    else:
+        w = w.filter(ImageFilter.MedianFilter(5)).filter(ImageFilter.MedianFilter(5))
     arr = np.asarray(w, dtype=np.float32)
 
     muestra = arr.reshape(-1, 3)[::max(1, arr.shape[0] * arr.shape[1] // 40000)]
@@ -122,6 +144,22 @@ def main():
     lo, hi = lum.min(), lum.max()
     norm = (lum - lo) / max(1e-6, hi - lo)
     tono = np.clip(np.round(norm * (nt - 1)), 0, nt - 1).astype(int)
+    if linea:
+        tono = np.where(norm < 0.5, 0, nt - 1)
+    area = np.bincount(lab.ravel(), minlength=len(centros)) / lab.size
+    medios = [i for i in np.argsort(lum) if 0 < tono[i] < nt - 1]
+    area_medios = area[medios].sum() if medios else 0
+    area_tono = [area[tono == t].sum() for t in range(1, nt - 1)]
+    if medios and (a.asignar == "rango" or (
+            a.asignar == "auto" and len(medios) >= 2
+            and min(area_tono) < 0.15 * area_medios)):
+        # repartir los colores intermedios (de oscuro a claro) para que
+        # cada gris se lleve un área parecida
+        acum = 0.0
+        for i in medios:
+            centro_ = (acum + area[i] / 2) / area_medios
+            tono[i] = 1 + min(nt - 3, int(centro_ * (nt - 2)))
+            acum += area[i]
     for par in filter(None, a.forzar.split(",")):
         c, t = (int(v) for v in par.split(":"))
         tono[c] = t
@@ -148,21 +186,44 @@ def main():
         capas.append(np.asarray(m, dtype=np.float32))
     final = np.argmax(np.stack(capas), 0)
     salida = gris_lut[final].astype(np.uint8)
-    if a.separacion > 0:
-        # línea negra en cada frontera entre dos tonos distintos
-        borde = np.zeros(final.shape, bool)
-        # solo entre dos tonos que no son negro (el negro ya separa)
-        h_ = (final[:, 1:] != final[:, :-1]) & (final[:, 1:] > 0) & (final[:, :-1] > 0)
-        v_ = (final[1:, :] != final[:-1, :]) & (final[1:, :] > 0) & (final[:-1, :] > 0)
-        borde[:, 1:] |= h_
-        borde[1:, :] |= v_
-        r = max(1, a.separacion // 2)
+
+    def fronteras(fm, solo_grises):
+        b = np.zeros(fm.shape, bool)
+        h_ = fm[:, 1:] != fm[:, :-1]
+        v_ = fm[1:, :] != fm[:-1, :]
+        if solo_grises:
+            h_ &= (fm[:, 1:] > 0) & (fm[:, :-1] > 0)
+            v_ &= (fm[1:, :] > 0) & (fm[:-1, :] > 0)
+        b[:, 1:] |= h_
+        b[1:, :] |= v_
+        return b
+
+    def engrosar(b, grosor):
+        r = max(1, grosor // 2)
         yy, xx = np.ogrid[-r:r + 1, -r:r + 1]
-        disco = xx * xx + yy * yy <= r * r
-        borde = ndimage.binary_dilation(borde, structure=disco)
-        lin = Image.fromarray((borde * 255).astype(np.uint8)).filter(
+        b = ndimage.binary_dilation(b, structure=xx * xx + yy * yy <= r * r)
+        lin = Image.fromarray((b * 255).astype(np.uint8)).filter(
             ImageFilter.GaussianBlur(1))
-        borde = np.asarray(lin) > 127
+        return np.asarray(lin) > 127
+
+    # STENCIL: solo las líneas de separación entre cada tono (incluye el
+    # contorno de las zonas negras), sin rellenos
+    st = np.full(final.shape, 255, np.uint8)
+    st[engrosar(fronteras(final, False), a.grosor_stencil)] = 0
+    # partes negras finas (líneas del dibujo) quedan como una sola línea,
+    # las masas negras grandes quedan solo con su contorno
+    negro = final == 0
+    r = max(2, int(a.grosor_stencil * 1.5))
+    yy, xx = np.ogrid[-r:r + 1, -r:r + 1]
+    grueso = ndimage.binary_opening(negro, structure=xx * xx + yy * yy <= r * r)
+    st[negro & ~grueso] = 0
+    if linea:
+        st = np.where(negro, 0, 255).astype(np.uint8)
+    Image.fromarray(st).save(f"{a.salida}_stencil.png", dpi=(300, 300))
+
+    if a.separacion > 0:
+        # línea negra entre dos tonos que no son negro (el negro ya separa)
+        borde = engrosar(fronteras(final, True), a.separacion)
         salida[borde] = 0
         final = np.where(borde, 0, final)
     sol = Image.fromarray(salida).convert("RGB")

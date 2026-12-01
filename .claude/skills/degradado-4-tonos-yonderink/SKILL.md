@@ -25,20 +25,36 @@ Origen: reel de Instagram (DgaIOxxsaur, en portugués) donde un tatuador usa **P
 
 Las diluciones de cada batoque las decide Yon con su tinta; esto marca **dónde** va cada una, no la receta.
 
-## Modo SÓLIDO (por defecto cuando Yon pide "sólidos") — `zonas_solidas.py`
+## Modo SÓLIDO + STENCIL (por defecto, para cualquier diseño) — `zonas_solidas.py`
 
-Yon pidió (01-dic-2026): **negro, 3 grises de oscuro a claro y blanco, cada zona un solo tono sólido, sin manchas**. El corte píxel por píxel (`mapa_degradado.py`) deja manchas cuando el original tiene textura; para sólidos se usa `zonas_solidas.py` (necesita `scipy`: `pip install --break-system-packages scipy`).
+Lo que Yon pidió (01-dic-2026), en orden:
+- **Negro, 3 grises de oscuro a claro y blanco**; cada zona **un solo tono sólido**, sin manchas ni islitas.
+- **Separación entre cada tono distinto** (línea negra entre zonas).
+- **Que sirva para cualquier diseño.**
+- **Stencil = solo las líneas de separación de cada tono** (sin rellenos).
 
-1. `python3 zonas_solidas.py diseno.png diseno --colores 10`
-   Separa el diseño en zonas de color (k-means), absorbe las manchitas en la zona vecina y rellena cada zona con un único tono de la paleta llamas (0, 46, 97, 142, 255). Salidas: `diseno_solido.png` (3000 px, 300 DPI) y `diseno_hoja.png` (con los círculos de batoque).
-2. El script imprime cada color detectado con el tono asignado. **Revisa con Read** y reasigna con `--forzar color:tono` (0 negro, 1 gris oscuro, 2 gris medio, 3 gris claro, 4 blanco) siguiendo las reglas del estilo:
-   - Ropa/capucha principal → gris oscuro; contornos y huecos → negro.
-   - Cara/piel del personaje → gris medio o claro.
-   - Luces y puntos de foco (ojos, dientes, brillos) → blanco.
+Necesita `numpy`, `pillow`, `scipy` (`pip install --break-system-packages scipy`).
+
+1. `python3 zonas_solidas.py diseno.png diseno`
+   Salidas:
+   - `diseno_solido.png`: tonos sólidos (paleta 0, 46, 97, 142, 255) con línea de separación, 3000 px, 300 DPI.
+   - `diseno_hoja.png`: lo mismo con los círculos de batoque al lado.
+   - `diseno_stencil.png`: **solo líneas**: una línea en cada frontera entre tonos distintos (incluye el contorno de las masas negras; las líneas finas del dibujo quedan como una sola línea).
+2. Detecta solo el tipo de diseño (`--tipo auto`):
+   - **Color / grises** (personajes, flash, mascotas): separa zonas de color, asigna tonos por brillo y, si un gris queda casi sin usar, reparte los colores intermedios para que los 3 grises tengan área parecida.
+   - **Solo línea** (barroco, filigrana, lettering): 2 tonos; el sólido es el dibujo limpio y el stencil es la línea tal cual.
+3. **Revisa con Read** la hoja y el stencil. El script imprime cada color detectado y su tono; reasigna con `--forzar color:tono` (0 negro … 4 blanco) siguiendo las reglas del estilo:
+   - Ropa/capucha principal → gris oscuro o negro; contornos y huecos → negro.
+   - Cara/piel del personaje → gris medio o claro (o blanco si es el foco).
+   - Ojos, dientes, brillos → blanco.
    - Fondo/humo → gris medio con luces en gris claro o blanco; nunca un fondo grande en gris claro.
-3. **Separación entre tonos (Yon la pidió, 01-dic-2026: "tiene que tener separación entre cada tono distinto")**: el script dibuja una línea negra en cada frontera entre dos tonos que no son negro (donde ya hay negro no hace falta). Grosor con `--separacion 7` (px a 3000 px); `0` la quita.
-4. **Sin manchas (Yon rechazó la versión con islitas)**: las zonas de gris menores que `--min-zona` (0.0006 por defecto) se absorben en la vecina; los detalles en blanco o negro (dientes, ojos, brillos) se conservan hasta `--min-detalle` (0.00008). Formas más simples → `--suave 2`; si aún quedan islitas → `--min-zona 0.001`; si se pierde un detalle blanco → `--min-detalle 0.00003`. Más o menos zonas → `--colores 8` / `--colores 14`.
-5. Ejemplo de referencia (calavera con astas, color plano): `--colores 10 --forzar 9:1,2:1,4:1,8:3,0:2,7:2,3:3,6:4` → negro 26 %, gris oscuro 8 %, gris medio 16 %, gris claro 6 %, blanco 45 %.
+4. Ajustes:
+   - Línea de separación del sólido → `--separacion 7` (0 = sin línea). Línea del stencil → `--grosor-stencil 4`.
+   - Quedan islitas → `--min-zona 0.001`; formas más simples → `--suave 2`.
+   - Se pierde un detalle blanco/negro (dientes, ojos) → `--min-detalle 0.00003`.
+   - Más o menos zonas → `--colores 8` / `--colores 14`. Forzar tipo → `--tipo color` / `--tipo linea`.
+5. Envía con SendUserFile la hoja, el sólido y el stencil.
+6. Ejemplo de referencia (calavera con astas, color plano), asignación que mejor quedó: `--colores 10 --forzar 9:1,2:1,4:1,8:3,0:2,7:2,3:3,6:4`.
 
 ## Pasos (modo mapa de valores, para fotos o diseños con degradado)
 
