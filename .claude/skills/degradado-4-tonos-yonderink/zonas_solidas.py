@@ -9,7 +9,7 @@ de color, se limpian las manchitas y cada zona completa se rellena con un
 Uso:
   python3 zonas_solidas.py diseno.png salida_base
         [--colores 10] [--min-zona 0.0004] [--grises 0,46,97,142,255]
-        [--forzar 3:1,5:4] [--lado 3000]
+        [--forzar 3:1,5:4] [--lado 3000] [--separacion 7] [--suave 1.2]
 
 --colores   cuántos colores distintos buscar en el original (zonas)
 --min-zona  zona más pequeña que se conserva (fracción del área total);
@@ -61,8 +61,10 @@ def asignar(img_arr, centros):
     return out.reshape(img_arr.shape[:2])
 
 
-def limpiar(lab, min_px):
-    """Zonas conectadas más pequeñas que min_px toman la etiqueta vecina."""
+def limpiar(lab, min_px, proteger=(), min_px_prot=8):
+    """Zonas conectadas más pequeñas que min_px toman la etiqueta vecina.
+    Las etiquetas en `proteger` (blanco y negro: dientes, ojos, brillos)
+    solo se borran si son menores que min_px_prot."""
     for _ in range(3):
         malo = np.zeros(lab.shape, bool)
         for v in np.unique(lab):
@@ -70,7 +72,8 @@ def limpiar(lab, min_px):
             if n == 0:
                 continue
             tam = np.bincount(comp.ravel())
-            chicos = np.where(tam < min_px)[0]
+            lim = min_px_prot if v in proteger else min_px
+            chicos = np.where(tam < lim)[0]
             chicos = chicos[chicos != 0]
             if len(chicos):
                 malo |= np.isin(comp, chicos)
@@ -86,10 +89,18 @@ def main():
     p.add_argument("entrada")
     p.add_argument("salida")
     p.add_argument("--colores", type=int, default=10)
-    p.add_argument("--min-zona", type=float, default=0.0004)
+    p.add_argument("--min-zona", type=float, default=0.0006)
+    p.add_argument("--min-detalle", type=float, default=0.00008,
+                   help="tamaño mínimo para detalles en blanco o negro "
+                        "(dientes, ojos, brillos); fracción del área")
     p.add_argument("--grises", default="0,46,97,142,255")
     p.add_argument("--forzar", default="")
     p.add_argument("--lado", type=int, default=3000)
+    p.add_argument("--separacion", type=int, default=7,
+                   help="grosor (px a tamaño final) de la línea negra entre "
+                        "tonos distintos; 0 = sin línea")
+    p.add_argument("--suave", type=float, default=1.2,
+                   help="redondeo de las formas (más = formas más simples)")
     p.add_argument("--trabajo", type=int, default=1400,
                    help="lado largo para analizar (más = más detalle)")
     a = p.parse_args()
@@ -106,8 +117,6 @@ def main():
     muestra = arr.reshape(-1, 3)[::max(1, arr.shape[0] * arr.shape[1] // 40000)]
     centros = kmeans(muestra, a.colores)
     lab = asignar(arr, centros)
-    lab = limpiar(lab, max(8, int(a.min_zona * lab.size)))
-
     # tono de cada color según su luz, estirando de la más oscura a la más clara
     lum = centros @ np.array([0.299, 0.587, 0.114], dtype=np.float32)
     lo, hi = lum.min(), lum.max()
@@ -121,8 +130,11 @@ def main():
         r, g, b = (int(v) for v in centros[i])
         print(f"{i:>5} | ({r:3},{g:3},{b:3}) | {lum[i]:5.0f} | {tono[i]} {NOMBRES[min(tono[i], 4)] if nt == 5 else ''}")
 
+    prot_px = max(8, int(a.min_detalle * lab.size))
+    extremos = [i for i in range(len(tono)) if tono[i] in (0, nt - 1)]
+    lab = limpiar(lab, max(8, int(a.min_zona * lab.size)), extremos, prot_px)
     tmap = tono[lab]
-    tmap = limpiar(tmap, max(8, int(a.min_zona * tmap.size)))
+    tmap = limpiar(tmap, max(8, int(a.min_zona * tmap.size)), (0, nt - 1), prot_px)
 
     # escalar a salida con bordes suaves y volver a dejar tonos puros
     K = a.lado / max(tmap.shape)
@@ -131,10 +143,29 @@ def main():
     size = (round(tmap.shape[1] * K), round(tmap.shape[0] * K))
     for t in range(nt):
         m = Image.fromarray(((tmap == t) * 255).astype(np.uint8))
-        m = m.resize(size, Image.BICUBIC).filter(ImageFilter.GaussianBlur(K * 0.6))
+        m = m.resize(size, Image.BICUBIC).filter(
+            ImageFilter.GaussianBlur(K * a.suave))
         capas.append(np.asarray(m, dtype=np.float32))
     final = np.argmax(np.stack(capas), 0)
-    sol = Image.fromarray(gris_lut[final].astype(np.uint8)).convert("RGB")
+    salida = gris_lut[final].astype(np.uint8)
+    if a.separacion > 0:
+        # línea negra en cada frontera entre dos tonos distintos
+        borde = np.zeros(final.shape, bool)
+        # solo entre dos tonos que no son negro (el negro ya separa)
+        h_ = (final[:, 1:] != final[:, :-1]) & (final[:, 1:] > 0) & (final[:, :-1] > 0)
+        v_ = (final[1:, :] != final[:-1, :]) & (final[1:, :] > 0) & (final[:-1, :] > 0)
+        borde[:, 1:] |= h_
+        borde[1:, :] |= v_
+        r = max(1, a.separacion // 2)
+        yy, xx = np.ogrid[-r:r + 1, -r:r + 1]
+        disco = xx * xx + yy * yy <= r * r
+        borde = ndimage.binary_dilation(borde, structure=disco)
+        lin = Image.fromarray((borde * 255).astype(np.uint8)).filter(
+            ImageFilter.GaussianBlur(1))
+        borde = np.asarray(lin) > 127
+        salida[borde] = 0
+        final = np.where(borde, 0, final)
+    sol = Image.fromarray(salida).convert("RGB")
     sol.save(f"{a.salida}_solido.png", dpi=(300, 300))
 
     print("Tono | gris | % del diseño")

@@ -36,8 +36,9 @@ Yon pidió (01-dic-2026): **negro, 3 grises de oscuro a claro y blanco, cada zon
    - Cara/piel del personaje → gris medio o claro.
    - Luces y puntos de foco (ojos, dientes, brillos) → blanco.
    - Fondo/humo → gris medio con luces en gris claro o blanco; nunca un fondo grande en gris claro.
-3. Si se pierden detalles pequeños (dientes, brillos de ojos) → `--min-zona 0.00012`. Si quedan islitas → `--min-zona 0.0008`. Más o menos zonas → `--colores 8` / `--colores 14`.
-4. Ejemplo aprobado de referencia (calavera con astas, color plano): `--colores 10 --min-zona 0.00012 --forzar 9:1,2:1,4:1,8:3,0:2,7:2,3:3,6:4` → negro 22 %, gris oscuro 9 %, gris medio 18 %, gris claro 6 %, blanco 46 %.
+3. **Separación entre tonos (Yon la pidió, 01-dic-2026: "tiene que tener separación entre cada tono distinto")**: el script dibuja una línea negra en cada frontera entre dos tonos que no son negro (donde ya hay negro no hace falta). Grosor con `--separacion 7` (px a 3000 px); `0` la quita.
+4. **Sin manchas (Yon rechazó la versión con islitas)**: las zonas de gris menores que `--min-zona` (0.0006 por defecto) se absorben en la vecina; los detalles en blanco o negro (dientes, ojos, brillos) se conservan hasta `--min-detalle` (0.00008). Formas más simples → `--suave 2`; si aún quedan islitas → `--min-zona 0.001`; si se pierde un detalle blanco → `--min-detalle 0.00003`. Más o menos zonas → `--colores 8` / `--colores 14`.
+5. Ejemplo de referencia (calavera con astas, color plano): `--colores 10 --forzar 9:1,2:1,4:1,8:3,0:2,7:2,3:3,6:4` → negro 26 %, gris oscuro 8 %, gris medio 16 %, gris claro 6 %, blanco 45 %.
 
 ## Pasos (modo mapa de valores, para fotos o diseños con degradado)
 
