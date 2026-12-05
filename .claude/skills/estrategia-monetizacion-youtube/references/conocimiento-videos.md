@@ -202,11 +202,37 @@ Seis métodos con los que monetizó 2 canales automatizados en ~15 días:
 - Venta: conector de Higgsfield (link en descripción).
 - Nota: el video 7 (Danny Why, QH4A3l6ht_A) se mandó dos veces; ya estaba analizado.
 
-## Coincidencias (cuántos de los 7 primeros lo dicen; actualizar en el análisis final)
-- El nicho/idea decide casi todo: 5
-- Videos largos para horas; Shorts no suman horas: 5
-- Título + miniatura pesan más que la producción: 4
-- Un video que funciona puede dar todas las horas / crecimiento no lineal: 3
+## 14. JakeTriesAI — "This Stickman Channel Got 60M Views in 3 Weeks. I Copied It With 1 Prompt" (ahJMTw-Zai0, inglés)
+- Canal de Shorts de monigotes creado el 8 nov 2026: 12 videos, 85k subs, 60 M vistas (~5 M por video).
+  Copias empezaron a los pocos días (7 videos → 2.4 M; 3 videos → ~40k cada uno).
+- Por qué funciona: sin voz (no hay idioma, sirve en todo el mundo), es una carrera (el cerebro no se va
+  sin saber quién gana) y el espectador elige un bando ("¿cuál eres tú?") → comentarios.
+- 5 reglas del formato: fondo negro y monigote blanco; 3 personajes con 3 palabras y uno brilla en rojo
+  (ej. motivación vs disciplina vs obsesión); un contador que nunca deja de subir; saltos de tiempo
+  (día 1, 30, 100, 365); termina con una pregunta.
+- Hecho con Claude Code + un prompt maestro: animación por código (nítida, sin caras derretidas,
+  todos los videos se ven del mismo canal), video vertical listo; música funk con bajo fuerte.
+- Título: las 3 palabras primero y luego el reto ("Motivation vs Discipline vs Obsession: 365 days on one bar").
+  Poco texto en pantalla.
+- Venta: pide comentar para recibir el prompt. Él mismo dice que la tendencia "aún es temprana": se
+  satura rápido (copias en días).
+
+## Coincidencias (los 14 videos; actualizado el 5 dic 2026)
+- La idea/nicho decide casi todo: 11
+- Producir con IA (Claude, ChatGPT, ElevenLabs): 9
+- Inspirarse en canales/videos que ya funcionan (outliers): 8
+- Videos largos para horas y dinero; Shorts no suman horas: 8
+- Título + miniatura pesan más que la producción: 7
+- Historias de "monetizado rápido" (5–15 días): 5
+- Personaje y estilo fijos en todos los videos: 4
+- Gancho inmediato y estructura con suspenso: 4
+- Constancia de publicación: 4
+- Un video que funciona puede dar todas las horas: 3
 - Calidad de audiencia > cantidad de vistas: 3
 - Lanzar con varios videos a la vez (2–6): 2
 - Ingresos fuera de anuncios valen más: 2
+- Venden curso, prompt o herramienta: 12
+
+Donde no coinciden: Shorts virales (Adrián, Diego, Mark, Jake) vs largos (resto); etiquetas (Trey y
+E'Calm sí, YouTube dice que pesan poco); volumen masivo (Adrián) vs calidad (Danny, Eric).
+Con la regla de feb 2027 (Shorts pagan solo con 10 M vistas/90 días), gana la postura de los largos.

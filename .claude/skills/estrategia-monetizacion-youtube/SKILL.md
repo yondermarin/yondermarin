@@ -1,7 +1,7 @@
 ---
 name: estrategia-monetizacion-youtube
 description: >-
-  Centro de mando para la meta de Yon de ganar dinero haciendo videos en YouTube (fuera de tatuajes). Diagnostica en qué etapa está el canal (sin nicho, sin lanzar, creciendo, por solicitar monetización, monetizado), calcula cuánto falta para los requisitos de 2027 y dice qué hacer esta semana, enviando a la skill correcta (nicho, lanzamiento, empaque, ingresos, producción). Úsala siempre que Yon hable de monetizar, del Programa de Socios, de "cuánto me falta", "qué hago ahora con el canal", "plan del canal", "análisis final de los videos", horas de reproducción, 8,000 horas, o de ganar dinero con videos, aunque no diga "estrategia". No aplicar a YonderInk ni a tatuajes.
+  Centro de mando para la meta de Yon de ganar dinero haciendo videos en YouTube (fuera de tatuajes). Diagnostica en qué etapa está el canal (sin nicho, sin lanzar, creciendo, por solicitar monetización, monetizado), calcula cuánto falta para los requisitos de 2027 y dice qué hacer esta semana, enviando a la skill correcta (nicho, lanzamiento, empaque, ingresos, producción, cuentas, multiplataforma). Guarda el conocimiento de 14 videos analizados y la investigación verificada de YouTube, TikTok, Instagram y Facebook. Úsala siempre que Yon hable de monetizar, del Programa de Socios, de "cuánto me falta", "qué hago ahora con el canal", "plan del canal", "análisis final de los videos", horas de reproducción, 8,000 horas, o de ganar dinero con videos, aunque no diga "estrategia". No aplicar a YonderInk ni a tatuajes.
 ---
 
 # Estrategia de monetización de YouTube (centro de mando)
@@ -11,16 +11,22 @@ Yon quiere ganar dinero haciendo videos. Esta skill es el mapa: sabe en qué pun
 qué reglas pone YouTube y qué palanca mover ahora. No produce videos ella misma: decide y
 reparte el trabajo a las skills especializadas.
 
-Lo que sabemos sale de 7 videos analizados completos y de la página oficial de YouTube.
-El detalle está en `references/conocimiento-videos.md` (qué dijo cada creador y qué es venta)
-y `references/reglas-youtube-2027.md` (requisitos, horas que no cuentan, revisión, pagos).
+Lo que sabemos sale de 14 videos analizados completos y de investigación verificada en fuentes
+oficiales (5 dic 2026). Referencias:
+- `references/conocimiento-videos.md`: qué dijo cada creador, qué es venta, coincidencias.
+- `references/reglas-youtube-2027.md`: niveles del YPP, cambio de Shorts 2027, reparto 55/45,
+  horas que no cuentan, contenido no auténtico, etiqueta de IA, revisión, pagos e impuestos (W-9).
+- `references/redes-sociales-2026.md`: TikTok, Instagram, Facebook (programas de pago, originalidad,
+  etiquetas de IA) y herramientas para recortar y programar.
 Léelos cuando la pregunta toque esos temas; no inventes cifras que no estén ahí o en una fuente actual.
 
 ## Principios (por qué funcionan)
 1. **El nicho decide casi todo.** Un buen nicho con público adulto paga más por cada vista y llega
    antes a las horas. Equivocarse de nicho con 8,000 horas cuesta el doble que antes.
 2. **Las horas salen de videos largos que la gente termina,** no de publicar más. Los Shorts traen
-   suscriptores pero no suman horas para la ruta de videos largos.
+   suscriptores pero no suman horas. Y desde el 1 feb 2027 los Shorts solo pagan anuncios si el canal
+   tiene 10 M de vistas de Shorts en 90 días (también los ya monetizados): el largo (8+ min, 55 % para
+   el creador, mid-rolls) es el producto; los cortos son anzuelo y se reparten en todas las redes.
 3. **Un video que funciona puede dar todas las horas.** El crecimiento no es parejo: buscar ideas
    que ya rindieron por encima de lo normal (outliers) y cuidar título y miniatura.
 4. **Auténtico, aunque se use IA.** Desde julio de 2025 YouTube rechaza el "contenido no auténtico"
@@ -46,8 +52,10 @@ preguntar. Si no, pide a Yon una captura o los números de la pestaña Ingresos 
 | 3. Por solicitar | Cumple números | `lanzamiento-canal-youtube` (revisión previa a solicitar) |
 | 4. Monetizado | En el Programa de Socios | `ingresos-creador-youtube` |
 
-En cualquier etapa, si Yon pregunta "¿cuánto voy a ganar?" o "¿cómo gano antes de monetizar?",
-usa `ingresos-creador-youtube`.
+En cualquier etapa:
+- "¿Cuánto voy a ganar?" o "¿cómo gano antes de monetizar?" → `ingresos-creador-youtube`.
+- Crear, conectar o asegurar cuentas, AdSense, W-9 → `organizacion-cuentas-creador`.
+- Pasar un video largo a Shorts/Reels/TikTok y programarlo en todas las redes → `multiplataforma-videos`.
 
 ## Paso 2: hacer la cuenta
 Usa la calculadora para que los números no se adivinen:

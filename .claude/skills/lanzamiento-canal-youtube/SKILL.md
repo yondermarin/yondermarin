@@ -43,7 +43,9 @@ Escoge el ritmo según las horas de Yon y dilo claro:
 
 Reglas que se repiten en los videos:
 - Videos largos, idealmente 10–25 min, que se puedan terminar. Nada de relleno: retención manda.
-- Sin Shorts en el canal mientras se busca la ruta de horas (no suman horas).
+- Shorts: no suman horas y desde feb 2027 solo pagan con 10 M vistas/90 días. Trey y Duodedos
+  prefieren no mezclarlos al lanzar; si se usan, que sean recortes del mismo tema enlazados al video
+  largo (ver `multiplataforma-videos`), nunca un tema distinto.
 - Todos los videos del lanzamiento del mismo tema, para que el canal se entienda.
 - Descripción fiel al contenido, ~5 hashtags relevantes, sin links a otras redes al principio.
 - Cada video cierra con pantalla final hacia el video más relacionado y vive en una lista.
@@ -80,6 +82,11 @@ instalada; si no, horas que faltan ÷ (minutos de media ÷ 60) = vistas que falt
 ```
 Pon fechas reales a partir de hoy.
 
+## Nivel de fans (antes de los anuncios)
+Con 500 suscriptores, 3 videos públicos en 90 días y 3,000 h (o 3 M vistas de Shorts en 90 días)
+se puede entrar al nivel de fans del YPP: membresías, Super Thanks y YouTube Shopping (afiliados), sin
+anuncios. Cifras de terceros; confirmar en la pestaña Ingresos. Avisa a Yon cuando el canal se acerque.
+
 ## Fase D: antes de solicitar la monetización
 Cuando el canal cumpla los números, no pidas de inmediato. Revisa el canal como el revisor
 (sistemas y personas miran todo el canal). Abre el canal en incógnito y responde:
@@ -92,7 +99,9 @@ Cuando el canal cumpla los números, no pidas de inmediato. Revisa el canal como
 7. ¿Algún video parece hecho con plantilla, intercambiable con otro, o rehecho de un video ajeno?
    Eso cae en "contenido no auténtico". Mejóralo agregando aporte propio; no lo borres
    (borrar quita horas) salvo que viole normas.
-8. Verificación en 2 pasos, cero advertencias, AdSense listo con datos fiscales.
+8. Verificación en 2 pasos, cero advertencias, AdSense listo con datos fiscales (W-9 si vive en EE. UU.).
+9. Videos hechos con IA realista marcados en "Uso de IA". Ningún avatar de IA tratando temas sensibles
+   (salud, finanzas personales, noticias, política): desde julio 2026 eso no se monetiza.
 
 Entrega una tabla con ✅/⚠️ por punto y qué corregir. Recuerda: un rechazo obliga a esperar 30 días
 (o apelar en 21), y un segundo rechazo 90 días. Cerca del 1 de febrero de 2027, un rechazo puede

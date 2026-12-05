@@ -1,64 +1,98 @@
-# Reglas de YouTube para monetizar (vigentes a diciembre de 2026)
+# Reglas de YouTube para monetizar (verificado el 5 de diciembre de 2026)
 
-Fuentes: blog oficial de YouTube (agosto 2026, "YouTube Partner Program updates 2027"),
-ayuda de YouTube y AdSense citada en los videos de vidIQ y Eric Alanis. Si la fecha actual es
-muy posterior, confirma en la ayuda oficial antes de afirmar algo.
+Fuentes principales: blog oficial de YouTube del 10 ago 2026 ("New opportunities to earn and
+changes to the YouTube Partner Program"), ayuda de YouTube (support.google.com/youtube) y ayuda de
+AdSense. Cuando algo viene solo de un creador o de un blog de terceros, se marca "(sin confirmar)".
+Si la fecha actual es muy posterior, vuelve a verificar en la ayuda oficial.
 
-## Requisitos para entrar al Programa de Socios (anuncios)
-| | Hasta el 31 ene 2027 | Desde el 1 feb 2027 |
+## 1. Los niveles del Programa de Socios (YPP)
+
+| Nivel | Requisito | Qué desbloquea |
 |---|---|---|
-| Suscriptores | 1,000 | 1,000 |
-| Ruta videos largos | 4,000 horas públicas válidas en 12 meses | **8,000 horas** en 12 meses |
-| Ruta Shorts | 10 M vistas de Shorts en 90 días | **20 M** vistas en 90 días |
+| Nivel de fans (expandido) | 500 suscriptores + 3 videos públicos en 90 días + 3,000 h públicas en 12 meses **o** 3 M vistas de Shorts en 90 días (cifras de terceros; YouTube dice que "no cambian" en 2027) | Membresías, Super Chat/Stickers/Thanks, YouTube Shopping (afiliados). Sin anuncios. |
+| Anuncios (hasta 31 ene 2027) | 1,000 suscriptores + 4,000 h públicas en 12 meses **o** 10 M vistas de Shorts en 90 días | Ingresos por anuncios y Premium |
+| Anuncios (desde 1 feb 2027, canales nuevos) | 1,000 suscriptores + **8,000 h** en 365 días **o** **20 M** vistas de Shorts en 90 días | Igual |
 
-- Las dos rutas no se mezclan: horas de Shorts no cuentan para la ruta larga y vistas de videos
-  largos no cuentan para la ruta de Shorts.
-- Los canales ya monetizados no pierden su lugar, pero deben aceptar los nuevos términos en
-  YouTube Studio antes del 31 ene 2027 (según Eric Alanis citando la ayuda).
-- Ventana móvil: se cuentan las horas de los últimos 12 meses desde hoy, aunque el video sea viejo.
+- Los canales que ya están en el YPP no tienen que volver a calificar; deben revisar y firmar los
+  nuevos términos en YouTube Studio (entran en vigor el 1 feb 2027).
+- El nivel de fans está disponible solo en algunos países; EE. UU. sí.
 
-## Horas que NO cuentan
+## 2. Cambio clave para Shorts (desde 1 feb 2027, para TODOS)
+- Para cobrar anuncios y Premium **de los Shorts** hay que tener **10 M de vistas calificadas de
+  Shorts en los últimos 90 días**, también si el canal ya está monetizado.
+- Si el canal baja de ese número, sigue en el YPP y sigue cobrando por videos largos; los Shorts
+  vuelven a pagar solo cuando supera otra vez los 10 M.
+- YouTube anunció "incentivos" para canales por debajo (bonos de Shopping, de marcas y por iniciar
+  tendencias) sin montos ni fechas todavía.
+- Conclusión práctica: **un canal solo de Shorts pequeño no cobra por sus Shorts.** Los Shorts sirven
+  para descubrimiento y suscriptores; el dinero de anuncios sale de los videos largos.
+
+## 3. Reparto de ingresos
+- Videos largos: el creador recibe **55 %** de los anuncios.
+- Shorts: los anuncios del feed van a un fondo común; se reparte por proporción de vistas
+  calificadas y el creador se queda con **45 %** de lo que le toca (después de pagar música).
+- Premium: 30 % de lo neto de Premium y 60 % de Premium Lite va a un fondo; de ahí, 55 % largos / 45 % Shorts.
+- Anuncios a mitad del video (mid-rolls): solo en videos monetizados de **8 minutos o más**.
+- Shorts pueden durar hasta **3 minutos** (vertical o cuadrado, subidos desde el 8 dic 2025), pero no llevan mid-rolls.
+
+## 4. Horas y vistas que NO cuentan
 - Videos privados, ocultos o eliminados (borrar un video borra sus horas).
-- Vistas que vienen de campañas de anuncios pagados.
-- Shorts vistos en el feed de Shorts.
+- Vistas de campañas de anuncios pagados.
+- Tiempo visto en el feed de Shorts (no suma a las horas de videos largos).
 - Directos ocultos.
+- Vistas de Shorts largos (>1 min) con contenido reclamado por derechos: bloqueados y sin monetizar.
 
-## Requisitos del canal (se pueden hacer desde el día 1)
+## 5. Contenido no auténtico (la regla que más tumba canales con IA)
+- Julio 2025: "contenido repetitivo" pasó a llamarse "contenido no auténtico": producido en masa,
+  con la misma plantilla en muchos videos, fácil de replicar a escala.
+- Julio 2026: YouTube lo reorganizó en tres grupos no monetizables: (1) genérico o repetitivo,
+  (2) insatisfactorio o desagradable, (3) **personas/avatares de IA hablando de temas sensibles**.
+- Se evalúa **el canal completo**: unos pocos videos así pueden quitar la monetización de todo.
+- IA permitida si aporta visión, investigación, guion, narración o creatividad propia y variación real
+  entre videos. Lo que se castiga es lo intercambiable.
+
+## 6. Divulgación de IA (obligatoria)
+- Al subir, en Studio → "Uso de IA" (Atributos): marcar **Sí** cuando el contenido es realista y fue
+  alterado o generado con IA de forma significativa (personas, lugares o hechos que parecen reales).
+- Animación claramente no realista (monigotes, caricatura) o retoques menores: no obliga, pero la
+  marca aparece en la descripción si se declara.
+- Desde mayo 2026 la etiqueta para contenido realista es más visible. Si no declaras, YouTube puede
+  ponerla él mismo (sin poder quitarla) y repetirlo puede costar la suspensión del YPP.
+- YouTube dice que declarar IA **no reduce alcance ni monetización**.
+
+## 7. Requisitos del canal (desde el día 1)
 - Verificación en dos pasos en la cuenta de Google.
-- Verificar el teléfono (funciones intermedias); las avanzadas se desbloquean con historial.
-- País de residencia correcto en la configuración del canal.
-- Cero advertencias activas de las normas de la comunidad (una advertencia = esperar 90 días).
-- Cuenta de AdSense vinculada desde YouTube Studio, con información fiscal.
-- Activar "notificarme cuando sea elegible" en la pestaña Ingresos.
+- Verificar teléfono (funciones intermedias); funciones avanzadas con historial o verificación de identidad.
+- País de residencia real.
+- Cero advertencias activas de las normas de la comunidad.
+- Cuenta de AdSense vinculada desde YouTube Studio.
+- Pestaña Ingresos → "notificarme cuando sea elegible".
 
-## La revisión
-- Cumplir números solo da derecho a pedir. Revisan sistemas automáticos y personas, el canal completo.
-- Miran: tema principal, videos más vistos, más nuevos, los que más horas suman, títulos,
-  miniaturas, descripciones y la sección "Acerca de".
-- Suele tardar días; máximo alrededor de un mes.
-- Rechazo: apelar en 21 días o volver a pedir a los 30. Segundo rechazo: esperar 90 días.
-  Con el cambio de febrero, un rechazo puede empujar al canal al requisito de 8,000.
+## 8. La revisión
+- Personas y sistemas revisan el canal completo: tema, videos más vistos, más nuevos, con más horas,
+  títulos, miniaturas, descripciones, "Acerca de".
+- Rechazo: apelar en 21 días o pedir de nuevo a los 30; segundo rechazo, 90 días.
 
-## Contenido no auténtico (antes "contenido repetitivo")
-Desde el 15 de julio de 2025 YouTube no monetiza contenido producido en masa, genérico o
-repetitivo, incluido el hecho con IA a partir de plantillas genéricas sin visión propia.
-La IA está permitida. Lo que se castiga es que cada video parezca intercambiable con el siguiente.
+## 9. Pagos e impuestos (residente en EE. UU.)
+- Ingresos del mes anterior aparecen en AdSense entre el 7 y el 12; umbral de pago **$100**;
+  pago entre el 21 y el 26.
+- Todo creador del YPP debe dar información fiscal de EE. UU. Residente de EE. UU.: **formulario W-9**
+  en AdSense → Pagos → Información de pagos → Información fiscal de EE. UU. Sin él, Google puede
+  retener hasta **24 %** de todos los ingresos.
+- Al final del año Google envía 1099 (normalmente 1099-MISC). Las marcas que pagan directo pueden
+  mandar su propio 1099-NEC. Todo ingreso se declara aunque no llegue formulario.
+- Para impuesto de autoempleo y estatales (p. ej. Ohio), consultar a un contador; no está cubierto aquí.
+- Si cambia el domicilio, volver a enviar el W-9.
 
-## Pagos
-- Ingresos del mes anterior aparecen en AdSense entre el 7 y el 12.
-- Umbral de pago: $100 USD (o 70 €). Si se supera al día 20, el pago sale entre el 21 y el 26.
-- YouTube da al creador el 55 % de lo que pagan los anunciantes en videos largos.
-- Ver anuncios en tus videos antes de monetizar no te da derecho a ese dinero.
+## 10. Seguir monetizado
+- YouTube revisa continuamente a los canales del YPP; puede quitar la monetización (en todos los
+  canales de la misma persona).
+- Un canal inactivo unos 6 meses puede ser desmonetizado. (Regla de "canal activo" desde 2027 con
+  1,000 h/año, 1 M vistas Shorts/90 días o 2 largos/5 Shorts cada 90 días: dicho por Eric Alanis,
+  **no aparece en el blog oficial**; sin confirmar.)
 
-## Seguir monetizado
-- YouTube revisa continuamente a los canales del programa; se puede perder la monetización
-  (también en todos los canales de una misma persona).
-- Desde feb 2027, según Eric Alanis, un canal se considera activo si cumple uno de estos:
-  1,000 horas en el último año, 1 M de vistas en Shorts en 90 días, o subir 2 videos largos o
-  5 Shorts cada 90 días. Verificar en la ayuda oficial antes de darlo por hecho.
-- Un canal abandonado unos 6 meses puede ser desmonetizado.
-
-## Ingresos por publicidad de referencia (español)
-- RPM típico: $2–3.5 por 1,000 vistas. Gaming y juvenil: menos. Finanzas, negocios, autos,
-  público adulto: más (hasta ~$7–10 en casos citados).
-- 10,000 vistas/mes ≈ $20–35; 50,000 ≈ $100–175; 100,000 ≈ $200–350 (con RPM 2–3.5).
+## 11. Publicidad de referencia
+- RPM típico en español: $2–3.5 por 1,000 vistas (videos largos). Gaming/juvenil menos;
+  finanzas, negocios, autos más. Audiencia de EE. UU. en inglés: ~$5, hasta >$10 en algunos nichos
+  (según creadores; varía mucho).
+- Shorts: centavos por 1,000 vistas (ej. citado: 260 M vistas ≈ $10,000 → ~$0.04 por 1,000).

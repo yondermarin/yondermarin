@@ -27,13 +27,24 @@ finanzas $5–10. Con vidIQ: `vidiq_earnings_calculate` o `vidiq_video_earnings_
 Para la meta: vistas por mes necesarias = meta $ ÷ RPM × 1,000. Muéstralo para que Yon vea si
 la meta es realista solo con anuncios (casi nunca al principio).
 
+### Shorts y otras redes (no sobreestimar)
+- Shorts de YouTube: centavos por 1,000 vistas y, desde feb 2027, solo con 10 M vistas en 90 días.
+- TikTok Creator Rewards: 10,000 seguidores + 100,000 vistas en 30 días, videos de 1 min o más;
+  ~$0.40–1.00 por 1,000 vistas calificadas (estimado de terceros).
+- Facebook: Monetización de contenido por invitación; Creator Fast Track (EE. UU., 18+, Reels en 10
+  días distintos al mes) con pago garantizado 3 meses, a discreción de Meta.
+- Instagram: regalos (~500 seguidores), suscripciones (10,000), bonos por invitación.
+Con el mismo video repartido (ver `multiplataforma-videos`) se suman pequeñas fuentes, pero la base
+sigue siendo el video largo de YouTube y lo que se vende a la audiencia.
+
 ## Paso 2: escalera de ingresos por etapa
 | Etapa | Desde | Fuentes |
 |---|---|---|
 | 1 | Video 1 | Afiliados de herramientas/productos que el video usa de verdad (Amazon, software). |
 | 2 | ~1–5k suscriptores o vistas constantes | Producto digital barato (guía, plantilla, prompts), servicio relacionado con el nicho. |
 | 3 | Audiencia de nicho clara (aunque sea chica) | Patrocinios de marcas: 1 mención integrada. |
-| 4 | Programa de Socios | Anuncios, membresías, Super Thanks. |
+| 3b | 500 suscriptores + 3,000 h (nivel de fans del YPP) | Membresías, Super Thanks, YouTube Shopping. |
+| 4 | Programa de Socios completo | Anuncios en videos largos (y Shorts solo con 10 M vistas/90 días). |
 | 5 | Audiencia fiel | Curso, comunidad de pago, consultoría. |
 
 Una marca valora una audiencia que encaje con ella más que una audiencia grande (Duodedos).
