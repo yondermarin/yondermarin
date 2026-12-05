@@ -149,6 +149,59 @@ Seis métodos con los que monetizó 2 canales automatizados en ~15 días:
 - Venta: su agencia; guía en la descripción. Video en español (transcripción leída en la pista inglesa
   disponible, mismo contenido).
 
+## 11. E'Calm — "Free Claude AI Monetize My YouTube Channel In 7 Days (Full System)" (ZxTudE4T5fw, inglés)
+- Canal nuevo de historias de supervivencia/terror en episodios; monetizado en ~5–7 días; un video
+  de 500k vistas dio $365 (casi todo antes de monetizar) y otro >$500; RPM ~$8 (audiencia EE. UU.).
+- Opinión suya: cuentas de Google "con antigüedad" rinden mejor; la solución que da no es "calentar"
+  la cuenta sino decirle a YouTube de qué va el canal (optimizarlo).
+- Configuración: verificación en 2 pasos, verificar identidad/teléfono (youtube.com/verify), marca
+  con ChatGPT (10 nombres, descripción, logo, banner, editando el prompt para no quedar igual a
+  otros), correo de negocios distinto al del canal, marca de agua "suscribirse", subida por defecto
+  en "oculto", doblaje automático activado, palabras clave del canal sacadas de vidIQ (no de IA).
+- La idea es ~65 % del éxito; ideas con un prompt en Claude o de Reddit/Quora.
+- Reglas: que el video llegue a gente, que hagan clic, que lo vean. El guion retiene.
+- Serie por episodios (ej. "60 días…") con un personaje principal fijo; misma conversación fijada y
+  mismo prompt para cada episodio; revisar y corregir cada guion; una lista por serie.
+- Video: gratis (imágenes + Google Flow + CapCut, lento) o pago (herramienta Vsub, del que es
+  afiliado). Miniaturas "modeladas" de canales similares, cambiando el personaje por el propio.
+- Subida: título del prompt, descripción optimizada con 6–7 palabras clave de vidIQ (busca
+  primeras vistas por búsqueda), lista, etiquetas, categoría correcta, idioma del video; esperar a
+  que procese antes de publicar.
+- Venta: afiliado de vidIQ y de Vsub; sus prompts.
+
+## 12. Mark Ai Guy — "How to Make Viral Stickman Animated Shorts Using FREE AI TOOLS" (-fgNFJCQZGk, inglés)
+- Canal de referencia (Rick's Clips): Shorts con fondos 3D y personajes 2D que actúan lo que dice
+  el narrador; 400 M vistas en ~1 mes, ~70 M por semana (estimado ~$17k/mes).
+- Flujo gratis: "prompt maestro" en ChatGPT → 10 ideas tipo "¿Qué pasaría si…?" → historia dividida
+  en 3 clips de 10 s → Google Flow (modelo de video gratis, usando el último cuadro de cada clip como
+  referencia del siguiente para continuidad) → voz en ElevenLabs gratis → CapCut (unir, música baja,
+  subtítulos automáticos) → miniatura, títulos y descripción con el mismo prompt.
+- Límite: créditos gratis limitados por día.
+- Venta: su comunidad (pide comentar para recibir el prompt).
+
+## 13. Sanji Nai-Chien — "How a Faceless Channel Makes $120/Day (Built in 2 Hours with AI)" (q_xzWupunSY, inglés)
+- Canal nuevo sin rostro: monetizado en 6 días porque el primer video despegó; ~$120/día.
+- Dice que es buen momento: el interés en "YouTube automation" en Google Trends está en su punto más
+  bajo desde 2022 (menos competencia); RPM de videos largos para EE. UU. ~$5, hasta >$10 en
+  algunos nichos; ejemplos de canales con $31k en 26 videos y $65k en 39.
+- Las vistas ya no dependen del tamaño del canal sino de la calidad del video (igual que Danny Why).
+- Nicho del ejemplo: animación de monigotes (stickman), inspirado en Alan Becker.
+- Método: captura de los videos más populares del canal de referencia → Claude analiza qué tienen
+  en común → ideas solo sobre patrones probados (la idea explica la diferencia entre 12 M y 90 M
+  vistas) → guion de 8–10 min (mid-rolls desde 8 min; corto para poder iterar).
+- Guion: problema en los primeros 10 segundos (sin intro ni logo); nunca en línea recta: cada vez
+  que el personaje va a ganar algo sale mal; cada capítulo termina en suspenso; lo más grande al final;
+  marcas de efectos de sonido.
+- Producción en Claude Code con el conector de Higgsfield: hoja de personaje fija (un color, un
+  accesorio), voz de narrador fija (identidad del canal), primer cuadro por escena + voz + efectos,
+  revisar capítulo 1 antes de hacer los ~100 escenas, música de fondo y ensamblado. ~11–17k créditos/mes
+  para 8–12 videos.
+- Miniaturas limpias: un personaje, un objeto, casi sin texto. 10 títulos con el patrón de los ganadores.
+- Constancia: 2–3 videos por semana sin fallar (canal "Nobody Gets In": 29 videos en 6 semanas,
+  70k subs, 12 M vistas).
+- Venta: conector de Higgsfield (link en descripción).
+- Nota: el video 7 (Danny Why, QH4A3l6ht_A) se mandó dos veces; ya estaba analizado.
+
 ## Coincidencias (cuántos de los 7 primeros lo dicen; actualizar en el análisis final)
 - El nicho/idea decide casi todo: 5
 - Videos largos para horas; Shorts no suman horas: 5
