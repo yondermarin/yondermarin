@@ -100,7 +100,56 @@ Seis métodos con los que monetizó 2 canales automatizados en ~15 días:
   (problema → solución/recompensa) a lo largo del video, no una sola promesa pagada al final.
 - Venta: app de animación con IA, app de organización.
 
-## Coincidencias (cuántos de los 7 lo dicen)
+## 8. Adrián Sáenz — "Claude Acaba De Cambiar YouTube Para Siempre" (2drvLH-3o0Q)
+- Caso: canal de Shorts que pasó de memes con gameplay a Shorts animados 3D de historias reales
+  (estilo "explicación con personajes"): 260 M vistas en un mes ≈ $10,000 (Shorts pagan muy poco
+  por vista; solo rinde con volumen enorme: ~$0.04 por 1,000 vistas en ese caso).
+- "Fábrica" automatizada: le das idea o referencia → investiga y verifica en varias fuentes → guion
+  con estructura viral → voz (Cartesia) → música/efectos → escenas 3D con Three.js → render
+  (Hyperframes + GPU alquilada en vast.ai) → autorevisión. ~1 h por video, varios en paralelo y en cola.
+- Corre en un servidor en la nube (VPS) para funcionar 24/7.
+- Costos que da: plan Pro de Claude ($20) ≈ 16 videos/mes, total ~$37/mes; Max ($100) ≈ 80
+  videos/mes, ~$126/mes; Ultra/Max 20× ($200) ≈ 160 videos/mes, ~$244/mes. ~$1.20–1.50 por video.
+- Mensaje propio: no copiar a ciegas; innovar ángulo y nicho sobre algo que ya funciona.
+- Ojo: es estrategia de Shorts (ruta 20 M vistas en 90 días desde 2027) y de volumen alto, justo lo
+  que la política de contenido no auténtico vigila. No pagan horas para la ruta larga.
+- Venta: hosting VPS con cupón, sistema "regalado" que se instala con un comando.
+
+## 9. Diego Cabrera — "Cómo hacer Shorts Animados virales con Claude (Proceso completo)" (4YgBMWJAVgs)
+- Claude Code hace videos animados 2D/3D completos (incluso publica en Meta Business Suite) para
+  monetizar en Facebook, TikTok y YouTube; sin pagar herramientas de video IA.
+- Formatos que funcionan hoy: dos personajes animados con problemas de pareja (humor), animales
+  explicados ("llamarle cerdo a alguien… pero casi nada de eso es cierto"), pizarra con avatar,
+  3D cartoon. Los formatos de IA repetitivos (frutinovelas, etc.) "ya no funcionan".
+- Proceso: descargar su skill (zip) + prompt; una conversación por estilo para no mezclar; voz con
+  ElevenLabs por API (plan $5); 3D con Blender. 20–50 min por video.
+- Clave dicha por él: Claude no reemplaza la creatividad ni la estrategia; las ideas nuevas las
+  tiene que poner el humano (investigar 5–20 cuentas competidoras); los primeros 10–15 videos serán
+  de práctica; corregir la skill pidiéndole cambios en lenguaje normal.
+- Riesgo: sugiere recrear videos de otras cuentas "con tu propio personaje" — cerca de copia.
+- Venta: "Club de Monetización" (cursos Facebook/YouTube), página para descargar la skill.
+
+## 10. Esteban Sechagua — "Animaciones con Claude usando SOLO código (Guía paso a paso)" (C0fT4r8af7M)
+- Claude no es un modelo de video: escribe la animación como página web; un navegador oculto toma
+  cada cuadro y FFmpeg los une. Ventajas: cuadros exactos, personaje idéntico en cada toma, barato.
+- Necesitas: Claude Code, una skill de video (página web → video), una voz (ElevenLabs gratis:
+  un video de 1 min usó ~1,700 de 10,000 caracteres al mes).
+- 6 pasos: (1) investigar primero y guardar fuentes (en Obsidian) para no inventar datos;
+  (2) pedido como director de cine: quién narra, qué tiene en las manos, duración, formato,
+  voz, cámara, luz, emociones; (3) voz con el tiempo exacto de cada palabra para sincronizar
+  textos y boca; (4) cada escena es una página web (Three.js para 3D); (5) revisar capturas antes
+  de renderizar; (6) render (~5 min para 1 min Full HD).
+- Iteró 3 versiones: v1 tosca → 6 cambios pedidos como a un editor (boca al personaje, otro objeto,
+  transiciones, mostrar logos mencionados, emociones en la gente, más drama) → v3 con Blender
+  (mucho mejor acabado, pero >1 h de render vs ~5 min).
+- Consejo: guardar cada corrección como regla y cada personaje en un archivo (colores, forma) para
+  que se vea igual del video 1 al 50.
+- Usos de negocio: video del proceso antes de una llamada de venta, mascota para negocio local,
+  demo de producto. Nunca personajes para fingir clientes o reseñas.
+- Venta: su agencia; guía en la descripción. Video en español (transcripción leída en la pista inglesa
+  disponible, mismo contenido).
+
+## Coincidencias (cuántos de los 7 primeros lo dicen; actualizar en el análisis final)
 - El nicho/idea decide casi todo: 5
 - Videos largos para horas; Shorts no suman horas: 5
 - Título + miniatura pesan más que la producción: 4
