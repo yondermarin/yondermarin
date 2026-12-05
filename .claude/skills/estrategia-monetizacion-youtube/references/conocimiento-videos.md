@@ -1,0 +1,110 @@
+# Conocimiento de los videos analizados (transcripción completa)
+
+Analizados el 5 de diciembre de 2026. Cada entrada separa lo útil de lo que es venta.
+Para agregar un video nuevo: misma estructura, transcripción completa, nunca solo el título.
+
+## 1. vidIQ en Español — "Cómo Obtener La Monetización De YouTube (En 5 Minutos)" (_Rr72hVF0Zk)
+- Requisitos (pre-2027): 1,000 subs + 4,000 h públicas en 12 meses, o 10 M vistas Shorts en 90 días.
+- Promedio diario: largos ≈ 3 subs + 11 h/día durante un año; Shorts ≈ 11 subs + 34,000 vistas/día.
+- Videos deben seguir públicos. Shorts no suman horas y viceversa.
+- Verificación en 2 pasos, cero advertencias, funciones avanzadas, AdSense, país de residencia.
+- Rechazo: apelar 21 días o pedir de nuevo a los 30; segundo rechazo 90 días.
+- "50 videos y algunos momentos virales" para pasar los promedios.
+- Venta: ninguna relevante (canal de la propia herramienta).
+
+## 2. Duodedos (Yayas) — "Cómo Monetizar YouTube en 15 Días sin Mostrar tu Rostro" (QxqZM2KwbUo)
+Seis métodos con los que monetizó 2 canales automatizados en ~15 días:
+1. Lanzar con 6 videos el mismo día (carta de presentación al algoritmo).
+2. Un video diario durante 21 días o hasta monetizar; después 1–3 por semana.
+3. Títulos y miniaturas = ~80 % del crecimiento; inspirarse en miniaturas que ya funcionan (11 % CTR).
+4. No inventar nicho: elegir uno probado con canales monetizados y hacerlo mejor.
+5. Solo videos largos (20–35 min), cero Shorts.
+6. Automatizar con IA (guion base, voz IA, plantilla de miniatura, presets) + edición humana;
+   un video de 20–35 min en ~30 min.
+- Nichos de mejor RPM: autos, viajes y destinos curiosos, historias de famosos/empresarios,
+  finanzas/inversión/cripto, negocios y productividad, relaciones/divorcios.
+- Ojo: su primer canal tuvo 4 vistas en 15 días; el segundo funcionó porque ya había aprendido.
+  Ingresos: ~$520 el canal bueno, ~1,000 MXN el otro en semanas.
+- Venta: herramienta de miniaturas con código, su Discord, su disquera.
+
+## 3. Duodedos (Yayas) — "Por Qué NO Deberías Preocuparte Por Lograr 8,000 Horas" (Uf_x1l_h4-c)
+- Anuncia el cambio a 8,000 h desde feb 2027 (confirmado después por YouTube).
+- RPM: gaming hispano ≤ $2; su canal ~$3; automatizado juvenil ~$2; automatizado adulto $7.21.
+- Monetizar ≠ canal rentable. Triplicar videos no arregla clics bajos ni retención baja.
+- Crecimiento no lineal: 500 vistas × 4 min = 33 h/video → 240 videos para 8,000 h; un video de
+  100k vistas × 5 min = 8,300 h. Su canal automatizado monetizó en 11 días con 5 videos usando
+  ideas outlier + buenos títulos y miniaturas.
+- Ingresos fuera de anuncios: una marca le pagó $600 por un video de < 10k vistas (los anuncios
+  de ese video dieron unos pocos dólares). Afiliados, productos digitales, servicios, asesorías.
+- Una marca prefiere 10k seguidores del público correcto a 100k genéricos.
+- Si ya tienes ~3,800 h, empuja antes de febrero; si tienes 300 h, no construyas la estrategia
+  alrededor de esa fecha.
+- Prioridad al empezar en 2027: entender a qué persona le hablas; videos que sigan dando vistas años.
+- Venta: herramienta de clips con IA, herramienta de ideas outlier.
+
+## 4. Eric Alanis — "Monetizar en YouTube no es lo que te han vendido" (oAM13Gc9Kpc)
+- Confirma el cambio a 8,000 h en la ayuda oficial; ya monetizados aceptan términos antes del 31 ene 2027.
+- Definición de canal activo desde feb (1,000 h/año, 1 M vistas Shorts/90 días, o 2 largos o 5 Shorts cada 90 días).
+- Horas que no cuentan: privados, ocultos, eliminados, anuncios, feed de Shorts, directos ocultos.
+- Errores: borrar videos para "limpiar", pagar anuncios, creer que Shorts suman horas, olvidar la
+  ventana de 12 meses, pedir a familia/amigos que vean.
+- La revisión mira el canal completo (6 puntos: tema, más vistos, más nuevos, más horas,
+  títulos/miniaturas/descripciones, "Acerca de"). Revisar el canal como lo haría el revisor antes de pedir.
+- Contenido no auténtico desde 15 jul 2025; IA permitida si aporta visión propia.
+- Pagos AdSense: umbral $100, pago 21–26 del mes.
+- La monetización se puede perder (él perdió un canal de $3–5k/mes).
+- Paso a paso: nicho (90 %), cuenta al revés (horas ÷ media de vista = vistas → videos que deben
+  funcionar), videos largos que se vean, temas que se busquen dentro de un año, revisar antes de
+  pedir, dejar listo lo administrativo, si no llegas antes de febrero no es el final.
+- Venta: academia con "consultoría gratuita"; promete $2–3k/mes.
+
+## 5. Eric Alanis — "Le Enseñé a Mi Madre Cómo Ganar $3,000/mes con YouTube Usando IA" (Ms0sqDCDLw0)
+- Método de canal automatizado sin rostro. Nicho = 90 % del resultado.
+- Nicho ganador: (1) vistas muy por encima de los suscriptores del canal de referencia,
+  (2) videos y canal recientes (meses, no años), (3) sin competencia en tu idioma,
+  (4) barato y fácil de producir.
+- Búsqueda: palabras clave del nicho con IA → YouTube en incógnito → filtro "más de 20 min" →
+  revisar canales sin rostro → traducir títulos y buscar si ya existe en español. Paciencia: 3 días a 2 semanas.
+- Producción: guion con Claude a partir de la transcripción de referencia ("inspírate, no copies"),
+  voz con ElevenLabs, prompt de miniatura a partir de la de referencia, imágenes animadas con Grok,
+  10 títulos generados a partir del título que funcionó.
+- Publicar: título, descripción simple, miniatura, "no es para niños" (público adulto paga más).
+- RPM explicado: 100k vistas con RPM $1 = $100; con RPM $10 = $1,000.
+- Contradicción: rehacer el video de otro canal con IA se parece a lo que la política de
+  contenido no auténtico rechaza; él mismo perdió un canal.
+- Venta: academia (casos de "€13,000/mes"), consultoría gratuita.
+
+## 6. Learn With Trey — "Monetized On YouTube In ONLY 10 Days" (930LiVF9yXw, inglés, pre-2027)
+- Caso: podcast de un comediante con audiencia previa; ~6,000 h en ~10 días; >$200/día a los 90 días.
+- Canal nuevo para un tema nuevo: YouTube prueba cada video primero con tus suscriptores; si se
+  suscribieron por otro tema, el video se hunde. Los primeros espectadores definen a quién te recomiendan.
+- Lanzar con 2 videos a la vez (solo al inicio) para que quien termine uno vea el otro.
+- Etiquetas en 3 lugares: hashtags en descripción (~5), etiquetas del video, palabras clave del canal (~10).
+  (Opinión suya; YouTube dice que las etiquetas pesan poco.)
+- Descripción fiel al video; sin links a otras redes al principio.
+- No mezclar Shorts y videos largos en el canal nuevo (opinión).
+- Truco: anunciar el video en una publicación de Comunidad del canal viejo como imagen cuadrada con link.
+- Calidad de espectador > cantidad de vistas.
+- Venta: su propio canal de cursos.
+
+## 7. Danny Why — "The Easiest Way To Get Monetized on YouTube" (QH4A3l6ht_A, inglés)
+- Canal sin rostro, 200k subs; un video de 1.7 M vistas ≈ $7,000.
+- Buscar constancia (videos de 8–20k vistas seguidos), no virales.
+- Los suscriptores ya no garantizan vistas: cada video se juzga solo, se prueba con grupos cada vez
+  más grandes (como TikTok). Grupo inicial = gente que ya te conoce; después solo cuenta idea, título,
+  miniatura y video.
+- Buen video = clic (título + miniatura) + que lo vean (video). Los dos.
+- Tener un sistema repetible ("YouTube como videojuego") para no empezar en blanco cada vez.
+- Aprender a editar es la base: YouTube es una plataforma de video.
+- Guion como videojuego: tutorial corto (gancho que dice por qué quedarse) + varias misiones
+  (problema → solución/recompensa) a lo largo del video, no una sola promesa pagada al final.
+- Venta: app de animación con IA, app de organización.
+
+## Coincidencias (cuántos de los 7 lo dicen)
+- El nicho/idea decide casi todo: 5
+- Videos largos para horas; Shorts no suman horas: 5
+- Título + miniatura pesan más que la producción: 4
+- Un video que funciona puede dar todas las horas / crecimiento no lineal: 3
+- Calidad de audiencia > cantidad de vistas: 3
+- Lanzar con varios videos a la vez (2–6): 2
+- Ingresos fuera de anuncios valen más: 2
