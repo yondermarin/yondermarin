@@ -53,6 +53,8 @@ preguntar. Si no, pide a Yon una captura o los números de la pestaña Ingresos 
 | 4. Monetizado | En el Programa de Socios | `ingresos-creador-youtube` |
 
 En cualquier etapa:
+- Nicho elegido (7 dic 2026): **economía de EE. UU. para hispanos**, Yon a cámara. Todo lo del día a día
+  del canal (tema de la semana, investigación, guion, gráficas, miniaturas, grabación) → `canal-economia-hispanos`.
 - "¿Cuánto voy a ganar?" o "¿cómo gano antes de monetizar?" → `ingresos-creador-youtube`.
 - Crear, conectar o asegurar cuentas, AdSense, W-9 → `organizacion-cuentas-creador`.
 - Pasar un video largo a Shorts/Reels/TikTok y programarlo en todas las redes → `multiplataforma-videos`.
